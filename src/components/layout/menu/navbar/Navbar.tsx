@@ -15,6 +15,7 @@ import { MenuTypeEnum } from '@src/modules/features/ui/navbar/domain/enums/MenuT
 import LanguageSwitchButton from '@src/components/ui/language-switch-button/LanguageSwitchButton'
 import NavLink from '@src/components/ui/nav-link/NavLink'
 import MenuSwitcher from '@src/components/ui/menu-switcher/MenuSwitcher'
+import Link from 'next/link'
 
 export interface INavbarProps {
   lang: string
@@ -28,7 +29,7 @@ const Navbar = ({ lang, menus }: INavbarProps) => {
       style={{ borderBottomWidth: '1px' }}
     >
       <div className="w-full flex flex-nowrap items-center justify-between mx-auto px-4 py-6">
-        <a
+        <Link
           href="/"
           className="flex lg:flex-1 justify-start lg:justify-center items-center px-5 lg:px-10"
         >
@@ -37,9 +38,9 @@ const Navbar = ({ lang, menus }: INavbarProps) => {
             alt="App Logo"
             width={150}
             height={65}
-            priority
+            preload
           />
-        </a>
+        </Link>
 
         <MenuSwitcher />
 

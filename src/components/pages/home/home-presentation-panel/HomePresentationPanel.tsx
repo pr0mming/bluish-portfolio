@@ -31,7 +31,7 @@ const HomePresentationPanel = ({ lang }: IHomePresentationPanelProps) => {
               alt="Colombia"
               width={25}
               height={25}
-              priority
+              preload
             />
           </div>
         </h2>

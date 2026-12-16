@@ -2,7 +2,7 @@
 import Image from 'next/image'
 
 // Framer
-import * as m from "motion/react-m"
+import * as m from 'motion/react-m'
 
 // Modules
 import FloatingIconEntity from '@src/modules/features/pages/home/domain/FloatingIconEntity'
@@ -15,18 +15,13 @@ export interface IFloatingIconProps {
 const FloatingIcon = ({ icon, delayOffset }: IFloatingIconProps) => {
   const { name, iconPath, durationAnimation } = icon
 
-  // const { scope } = useFloatingIconsAnimation({
-  //   durationAnimation,
-  //   delayOffset
-  // })
-
   return (
     <m.div
       className="opacity-0"
       initial={{ opacity: 0 }}
       animate={{
         opacity: 1,
-        y: ['2rem', '3rem', '2rem']
+        y: [32, 48, 32]
       }}
       transition={{
         opacity: {
@@ -35,13 +30,13 @@ const FloatingIcon = ({ icon, delayOffset }: IFloatingIconProps) => {
         },
         y: {
           duration: durationAnimation,
-          ease: "easeInOut",
+          ease: 'easeInOut',
           repeat: Infinity,
-          repeatDelay: 1,
+          repeatDelay: 1
         }
       }}
     >
-      <Image src={iconPath} alt={name} width={55} height={55} priority />
+      <Image src={iconPath} alt={name} width={55} height={55} preload />
     </m.div>
   )
 }
